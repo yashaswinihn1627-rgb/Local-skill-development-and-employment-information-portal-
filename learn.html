@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillConnect - Learning Centre</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #163e65;
+            color: white;
+            text-align: center;
+            padding: 22px 10px 12px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        nav {
+            background: #23618c;
+            padding: 16px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+        }
+
+        .main {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+
+        .intro {
+            text-align: center;
+        }
+
+        .progress-section {
+            margin: 25px 0;
+        }
+
+        .progress-background {
+            width: 100%;
+            height: 18px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background: #198754;
+            transition: width 0.3s;
+        }
+
+        #progressText {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px #00000015;
+            border-left: 5px solid #23618c;
+        }
+
+        .lesson-card h3 {
+            color: #163e65;
+            margin-top: 0;
+        }
+
+        .lesson-content {
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .complete-button,
+        .quiz-button {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        .complete-button:hover,
+        .quiz-button:hover {
+            background: #126b40;
+        }
+
+        .complete-button.completed {
+            background: #555;
+        }
+
+        .assessment {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        #courseMessage {
+            text-align: center;
+            padding: 20px;
+            color: #b02a37;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .main {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SkillConnect</h1>
+</header>
+
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="career.html">Career Guidance</a>
+    <a href="training.html">Training</a>
+    <a href="karnataka.html">Karnataka Opportunities</a>
+    <a href="index.html">Logout</a>
+</nav>
+
+<div class="main">
+
+    <div class="intro">
+        <h2 id="courseTitle">Learning Centre</h2>
+        <p id="courseDescription">Welcome to your training course.</p>
+    </div>
+
+    <div class="progress-section">
+        <h3>Your Learning Progress</h3>
+
+        <div class="progress-background">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="progressText">0% completed</p>
+    </div>
+
+    <h3>Course Lessons</h3>
+
+    <div id="lessonContainer"></div>
+
+    <div class="assessment">
+        <h3>Final Assessment</h3>
+        <p>After completing your lessons, test your knowledge with the course quiz.</p>
+        <button class="quiz-button" id="quizButton">
+            Take Final Quiz
+        </button>
+    </div>
+
+    <div id="courseMessage"></div>
+
+</div>
+
+<script>
+const courses = {
+
+    web: {
+        title: "Web Development Training",
+        description: "Learn how to create websites using HTML, CSS and JavaScript.",
+        lessons: [
+            {
+                title: "Lesson 1: Introduction to Web Development",
+                content: "Web development is the process of creating websites and web applications.\n\nThe three important technologies are HTML, CSS and JavaScript.\n\nHTML provides structure, CSS provides design and JavaScript adds interactivity."
+            },
+            {
+                title: "Lesson 2: Introduction to HTML",
+                content: "HTML stands for HyperText Markup Language.\n\nIt is used to create the structure of a webpage.\n\nCommon HTML elements include headings, paragraphs, images and links."
+            },
+            {
+                title: "Lesson 3: HTML Elements and Forms",
+                content: "HTML elements are created using tags.\n\nExamples include h1 for headings, p for paragraphs and a for links.\n\nForms collect information from users through text boxes, buttons and other input fields."
+            },
+            {
+                title: "Lesson 4: Introduction to CSS",
+                content: "CSS stands for Cascading Style Sheets.\n\nIt controls the appearance of a website.\n\nCSS can change colours, fonts, spacing, borders and layouts."
+            },
+            {
+                title: "Lesson 5: CSS Layout and Design",
+                content: "CSS layouts help arrange elements on a webpage.\n\nFlexbox and Grid are commonly used layout systems.\n\nResponsive design helps websites work on mobile phones and computers."
+            },
+            {
+                title: "Lesson 6: Introduction to JavaScript",
+                content: "JavaScript is a programming language used to make websites interactive.\n\nIt can respond to clicks, validate forms and update webpage content."
+            },
+            {
+                title: "Lesson 7: JavaScript Functions",
+                content: "A function is a reusable block of code.\n\nFunctions help organise programs and avoid repeating the same instructions.\n\nThey can accept inputs and return results."
+            },
+            {
+                title: "Lesson 8: Mini Website Project",
+                content: "Your task is to create a simple personal webpage.\n\nInclude a heading, paragraph, image, navigation links and CSS styling.\n\nThis project combines the HTML and CSS concepts you have learned."
+            }
+        ]
+    },
+
+    python: {
+        title: "Python Programming",
+        description: "Learn Python programming from the basics with practical examples.",
+        lessons: [
+            {
+                title: "Lesson 1: Introduction to Python",
+                content: "Python is a high-level, interpreted programming language.\n\nIt is widely used in data science, artificial intelligence, automation and computational biology.\n\nExample:\nprint('Hello World')\n\nThis displays Hello World as the output."
+            },
+            {
+                title: "Lesson 2: Variables and Data Types",
+                content: "A variable stores information in a program.\n\nExample:\nname = 'DNA'\nlength = 100\n\nCommon data types include:\n1. Integer - whole numbers\n2. Float - decimal numbers\n3. String - text\n4. Boolean - True or False"
+            },
+            {
+                title: "Lesson 3: Operators and Conditions",
+                content: "Operators perform calculations and comparisons.\n\nExamples: +, -, *, /, ==, > and <.\n\nConditional statements help a program make decisions.\n\nExample:\nif temperature > 37:\n    print('High temperature')\nelse:\n    print('Normal temperature')"
+            },
+            {
+                title: "Lesson 4: Loops in Python",
+                content: "Loops are used to repeat a set of instructions.\n\nPython has two main types of loops:\n1. For loop\n2. While loop\n\nExample:\nfor i in range(5):\n    print(i)\n\nThis prints numbers from 0 to 4."
+            },
+            {
+                title: "Lesson 5: Functions and Lists",
+                content: "A function is a reusable block of code.\n\nExample:\ndef greet():\n    print('Welcome')\n\nA list stores multiple values in one variable.\n\nExample:\ngenes = ['BRCA1', 'TP53', 'EGFR']\nprint(genes)"
+            },
+            {
+                title: "Lesson 6: Mini Project - DNA Sequence Counter",
+                content: "DNA contains four nitrogenous bases: Adenine (A), Thymine (T), Guanine (G) and Cytosine (C).\n\nPython can count the number of each base in a DNA sequence.\n\nExample:\ndna = 'ATGCGCAT'\n\nprint('A:', dna.count('A'))\nprint('T:', dna.count('T'))\nprint('G:', dna.count('G'))\nprint('C:', dna.count('C'))\n\nThis is a simple example of how programming is used in computational biology."
+            }
+        ]
+    },
+
+    interview: {
+        title: "Interview Preparation",
+        description: "Develop communication skills and prepare confidently for interviews.",
+        lessons: [
+            {
+                title: "Lesson 1: Understanding Interviews",
+                content: "An interview is a formal conversation used to evaluate a candidate.\n\nEmployers assess knowledge, communication, confidence and problem-solving skills.\n\nPreparation helps reduce nervousness."
+            },
+            {
+                title: "Lesson 2: Creating a Good Resume",
+                content: "A resume summarises your education, skills and experience.\n\nInclude your contact information, education, technical skills, projects and achievements.\n\nKeep it clear, accurate and easy to read."
+            },
+            {
+                title: "Lesson 3: Communication Skills",
+                content: "Good communication involves speaking clearly and listening carefully.\n\nUse simple and professional language.\n\nAvoid interrupting the interviewer and answer questions confidently."
+            },
+            {
+                title: "Lesson 4: Body Language",
+                content: "Body language includes posture, facial expressions and eye contact.\n\nMaintain a comfortable posture and natural eye contact.\n\nA confident and polite attitude creates a positive impression."
+            },
+            {
+                title: "Lesson 5: Common Interview Questions",
+                content: "Common questions include:\n1. Tell me about yourself.\n2. What are your strengths?\n3. Why should we select you?\n4. What are your career goals?\n\nPrepare honest answers using relevant examples."
+            },
+            {
+                title: "Lesson 6: Mock Interview Practice",
+                content: "A mock interview is a practice interview.\n\nIt helps improve confidence and identify areas for improvement.\n\nPractise introducing yourself, explaining your projects and answering questions."
+            }
+        ]
+    },
+
+    office: {
+        title: "MS Office Training",
+        description: "Learn essential Microsoft Office tools for academic and professional work.",
+        lessons: [
+            {
+                title: "Lesson 1: Introduction to MS Office",
+                content: "Microsoft Office is a collection of productivity applications.\n\nImportant applications include Microsoft Word, Excel and PowerPoint.\n\nThey are used in education, business and offices."
+            },
+            {
+                title: "Lesson 2: Microsoft Word Basics",
+                content: "Microsoft Word is used to create and edit documents.\n\nYou can format text, add headings, insert pictures and create tables.\n\nIt is useful for assignments, reports and letters."
+            },
+            {
+                title: "Lesson 3: Formatting Documents",
+                content: "Document formatting improves readability.\n\nImportant features include font style, font size, alignment, line spacing, margins and page numbers.\n\nUse consistent formatting in academic reports."
+            },
+            {
+                title: "Lesson 4: Introduction to Excel",
+                content: "Microsoft Excel is a spreadsheet application.\n\nIt organises data in rows and columns.\n\nIt is useful for calculations, data analysis and charts."
+            },
+            {
+                title: "Lesson 5: Excel Formulas",
+                content: "Formulas perform calculations in Excel.\n\nExamples:\n=SUM(A1:A5)\n=AVERAGE(A1:A5)\n=MAX(A1:A5)\n=MIN(A1:A5)\n\nThese formulas help analyse numerical data."
+            },
+            {
+                title: "Lesson 6: Charts in Excel",
+                content: "Charts represent data visually.\n\nCommon types include bar charts, line charts and pie charts.\n\nCharts make comparisons and trends easier to understand."
+            },
+            {
+                title: "Lesson 7: Microsoft PowerPoint",
+                content: "PowerPoint is used to create presentations.\n\nA presentation contains slides with text, images, charts and diagrams.\n\nUse clear headings and avoid overcrowding slides."
+            },
+            {
+                title: "Lesson 8: Practical Office Project",
+                content: "Create a short project using Word, Excel and PowerPoint.\n\nPrepare a report in Word, organise sample data in Excel and present your findings using PowerPoint.\n\nThis activity combines the skills learned in the course."
+            }
+        ]
+    }
+};
+
+
+// Identify the selected course
+const params = new URLSearchParams(window.location.search);
+let courseId = params.get("course");
+
+// If URL has no course ID, check saved enrolments
+if (!courseId) {
+    courseId = localStorage.getItem("lastEnrolledCourse");
+
+    if (!courseId) {
+        const availableCourses = ["python", "web", "interview", "office"];
+
+        courseId = availableCourses.find(id =>
+            localStorage.getItem("enrolled_" + id) === "true"
+        );
+    }
+}
+
+const course = courses[courseId];
+
+const titleElement = document.getElementById("courseTitle");
+const descriptionElement = document.getElementById("courseDescription");
+const lessonContainer = document.getElementById("lessonContainer");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const quizButton = document.getElementById("quizButton");
+const courseMessage = document.getElementById("courseMessage");
+
+
+// Display an error if no course is selected
+if (!course) {
+
+    titleElement.textContent = "No Course Selected";
+    descriptionElement.textContent =
+        "Please enrol in a training course to access its lessons.";
+
+    lessonContainer.innerHTML = `
+        <p style="text-align:center;">
+            No enrolled course was found.
+            Please visit the Training page and enrol first.
+        </p>
+        <p style="text-align:center;">
+            <a href="training.html">Go to Training Courses</a>
+        </p>
+    `;
+
+    document.querySelector(".progress-section").style.display = "none";
+    document.querySelector(".assessment").style.display = "none";
+
+} else {
+
+    // Save the selected course for future access
+    localStorage.setItem("lastEnrolledCourse", courseId);
+
+    titleElement.textContent = course.title;
+    descriptionElement.textContent = course.description;
+
+    const storageKey = "completed_" + courseId;
+
+    let completedLessons = JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+
+    if (!Array.isArray(completedLessons)) {
+        completedLessons = [];
+    }
+
+    // Display all lessons
+    course.lessons.forEach((lesson, index) => {
+
+        const isCompleted = completedLessons.includes(index);
+
+        const card = document.createElement("div");
+        card.className = "lesson-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = lesson.title;
+
+        const content = document.createElement("p");
+        content.className = "lesson-content";
+        content.textContent = lesson.content;
+
+        const button = document.createElement("button");
+        button.className = "complete-button";
+        button.textContent = isCompleted
+            ? "Completed ✓"
+            : "Mark as Completed";
+
+        if (isCompleted) {
+            button.classList.add("completed");
+        }
+
+        button.addEventListener("click", function () {
+
+            if (completedLessons.includes(index)) {
+                completedLessons = completedLessons.filter(
+                    item => item !== index
+                );
+            } else {
+                completedLessons.push(index);
+            }
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(completedLessons)
+            );
+
+            button.textContent = completedLessons.includes(index)
+                ? "Completed ✓"
+                : "Mark as Completed";
+
+            button.classList.toggle(
+                "completed",
+                completedLessons.includes(index)
+            );
+
+            updateProgress();
+        });
+
+        card.appendChild(heading);
+        card.appendChild(content);
+        card.appendChild(button);
+
+        lessonContainer.appendChild(card);
+    });
+
+
+    // Update learning progress
+    function updateProgress() {
+
+        const percentage = Math.round(
+            (completedLessons.length / course.lessons.length) * 100
+        );
+
+        progressBar.style.width = percentage + "%";
+        progressText.textContent =
+            percentage + "% completed (" +
+            completedLessons.length + " of " +
+            course.lessons.length + " lessons)";
+    }
+
+    updateProgress();
+
+
+    // Open the correct course quiz
+    quizButton.addEventListener("click", function () {
+        window.location.href = "quiz.html?course=" + courseId;
+    });
+
+}
+</script>
+
+</body>
+</html>

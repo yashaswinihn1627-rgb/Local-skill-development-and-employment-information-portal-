@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Quiz - SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .question-card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .submit-button, .retry-button {
+            background: #246bce;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px 10px 0;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #eef5ff;
+        }
+
+        .correct-answer {
+            color: green;
+        }
+
+        .wrong-answer {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SkillConnect</h1>
+    
+<nav>
+    <a href="home.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="career.html">Career Guidance</a>
+    <a href="training.html">Training</a>
+    <a href="karnataka.html">Karnataka Opportunities</a>
+    <a href="index.html">Logout</a>
+</nav>
+
+</header>
+
+<main class="container">
+
+    <h2 id="quizTitle">Course Assessment</h2>
+    <p>Choose the correct answer for each question.</p>
+
+    <form id="quizForm">
+        <div id="questions"></div>
+
+        <button type="submit" class="submit-button">
+            Submit Quiz
+        </button>
+    </form>
+
+    <div id="result" style="display:none;"></div>
+
+    <button id="retryButton" class="retry-button"
+            style="display:none;" onclick="retryQuiz()">
+        Try Again
+    </button>
+
+    <p><a href="training.html">Back to Training Programs</a></p>
+
+</main>
+
+<script>
+
+const questionBanks = {
+
+    web: {
+        title: "Web Development Quiz",
+        questions: [
+            {
+                q: "What does HTML stand for?",
+                options: ["HyperText Markup Language", "HighText Machine Language", "Hyper Transfer Main Language", "Home Tool Markup Language"],
+                answer: 0
+            },
+            {
+                q: "Which tag is used for the largest heading in HTML?",
+                options: ["<p>", "<h6>", "<h1>", "<head>"],
+                answer: 2
+            },
+            {
+                q: "Which language is used to style web pages?",
+                options: ["Python", "CSS", "SQL", "C"],
+                answer: 1
+            },
+            {
+                q: "Which CSS property changes text colour?",
+                options: ["font-size", "background", "color", "margin"],
+                answer: 2
+            },
+            {
+                q: "Which language adds interactivity to websites?",
+                options: ["JavaScript", "HTML", "CSS", "XML"],
+                answer: 0
+            },
+            {
+                q: "Which HTML tag creates a hyperlink?",
+                options: ["<img>", "<a>", "<p>", "<link>"],
+                answer: 1
+            },
+            {
+                q: "Which symbol is used for an ID selector in CSS?",
+                options: [".", "#", "*", "&"],
+                answer: 1
+            },
+            {
+                q: "Which keyword declares a variable in modern JavaScript?",
+                options: ["let", "print", "define", "integer"],
+                answer: 0
+            },
+            {
+                q: "Which HTML tag displays an image?",
+                options: ["<picture-text>", "<image>", "<img>", "<photo>"],
+                answer: 2
+            },
+            {
+                q: "What is the main purpose of a website's homepage?",
+                options: ["To introduce the website", "To store passwords", "To run Python", "To replace CSS"],
+                answer: 0
+            }
+        ]
+    },
+
+    python: {
+        title: "Python Programming Quiz",
+        questions: [
+            {
+                q: "Which function displays output in Python?",
+                options: ["show()", "print()", "displayText()", "output()"],
+                answer: 1
+            },
+            {
+                q: "Which symbol is used for comments in Python?",
+                options: ["//", "/*", "#", "--"],
+                answer: 2
+            },
+            {
+                q: "Which data type stores whole numbers?",
+                options: ["str", "float", "int", "bool"],
+                answer: 2
+            },
+            {
+                q: "Which keyword defines a function?",
+                options: ["function", "def", "fun", "define"],
+                answer: 1
+            },
+            {
+                q: "Which loop is commonly used to iterate through a list?",
+                options: ["for", "repeat", "loop", "iterate"],
+                answer: 0
+            },
+            {
+                q: "What does len() return?",
+                options: ["The length of an object", "The data type", "The largest value", "The smallest value"],
+                answer: 0
+            },
+            {
+                q: "Which data structure stores multiple items in an ordered collection?",
+                options: ["list", "integer", "float", "Boolean"],
+                answer: 0
+            },
+            {
+                q: "Which condition checks whether x equals 10?",
+                options: ["x = 10", "x == 10", "x != 10", "x >= 10"],
+                answer: 1
+            },
+            {
+                q: "Which bases are found in DNA?",
+                options: ["A, T, G, C", "A, U, G, C", "A, T, U, G", "T, U, C, G"],
+                answer: 0
+            },
+            {
+                q: "GC content refers to the percentage of which bases?",
+                options: ["A and T", "G and C", "A and G", "T and C"],
+                answer: 1
+            }
+        ]
+    },
+
+    interview: {
+        title: "Interview Preparation Quiz",
+        questions: [
+            {
+                q: "What is the main purpose of a resume?",
+                options: ["To describe hobbies only", "To summarise qualifications and skills", "To tell a story", "To list friends"],
+                answer: 1
+            },
+            {
+                q: "Which is a good way to begin an interview?",
+                options: ["Ignore the interviewer", "Greet the interviewer politely", "Start arguing", "Remain distracted"],
+                answer: 1
+            },
+            {
+                q: "What should you do when asked a question you do not know?",
+                options: ["Make up an answer", "Stay calm and answer honestly", "Leave immediately", "Ignore the question"],
+                answer: 1
+            },
+            {
+                q: "Which is an example of good body language?",
+                options: ["Comfortable eye contact", "Looking away constantly", "Slouching", "Interrupting"],
+                answer: 0
+            },
+            {
+                q: "What should a good resume contain?",
+                options: ["False information", "Relevant education and skills", "Unrelated personal details", "Only photographs"],
+                answer: 1
+            },
+            {
+                q: "What does punctuality show?",
+                options: ["Carelessness", "Time management and respect", "Lack of interest", "Confusion"],
+                answer: 1
+            },
+            {
+                q: "What is a mock interview?",
+                options: ["A practice interview", "A written exam", "A group discussion only", "A job offer"],
+                answer: 0
+            },
+            {
+                q: "Which is an effective communication habit?",
+                options: ["Interrupting others", "Listening carefully", "Speaking without clarity", "Avoiding questions"],
+                answer: 1
+            },
+            {
+                q: "How should you answer questions about your strengths?",
+                options: ["Give relevant examples", "Exaggerate everything", "Avoid answering", "Criticise others"],
+                answer: 0
+            },
+            {
+                q: "What should you do at the end of an interview?",
+                options: ["Leave without speaking", "Thank the interviewer", "Demand selection", "Ignore instructions"],
+                answer: 1
+            }
+        ]
+    },
+
+    office: {
+        title: "MS Office Quiz",
+        questions: [
+            {
+                q: "Which application is mainly used to create documents?",
+                options: ["Microsoft Word", "Microsoft Excel", "PowerPoint", "Paint"],
+                answer: 0
+            },
+            {
+                q: "Which application is mainly used for spreadsheets?",
+                options: ["Word", "Excel", "PowerPoint", "Notepad"],
+                answer: 1
+            },
+            {
+                q: "What is a cell in Excel?",
+                options: ["A presentation", "The intersection of a row and column", "A document", "A chart title"],
+                answer: 1
+            },
+            {
+                q: "Which formula adds values in Excel?",
+                options: ["=SUM()", "=ADDALL()", "=TOTALS()", "=PLUS()"],
+                answer: 0
+            },
+            {
+                q: "Which application is used to create slide presentations?",
+                options: ["Word", "Excel", "PowerPoint", "Access"],
+                answer: 2
+            },
+            {
+                q: "Which shortcut is used to save a document?",
+                options: ["Ctrl + C", "Ctrl + V", "Ctrl + S", "Ctrl + X"],
+                answer: 2
+            },
+            {
+                q: "Which feature makes text darker and thicker?",
+                options: ["Italic", "Bold", "Underline", "Align"],
+                answer: 1
+            },
+            {
+                q: "What is a chart used for in Excel?",
+                options: ["Visualising data", "Deleting a worksheet", "Changing passwords", "Writing paragraphs"],
+                answer: 0
+            },
+            {
+                q: "What is a PowerPoint slide?",
+                options: ["A single page of a presentation", "An Excel formula", "A Word paragraph", "A database"],
+                answer: 0
+            },
+            {
+                q: "Which Excel function calculates an average?",
+                options: ["=COUNT()", "=AVERAGE()", "=SUM()", "=MAX()"],
+                answer: 1
+            }
+        ]
+    }
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get("course");
+const quiz = questionBanks[courseId];
+
+const questionContainer = document.getElementById("questions");
+const quizForm = document.getElementById("quizForm");
+const resultBox = document.getElementById("result");
+const retryButton = document.getElementById("retryButton");
+
+if (!quiz) {
+    document.getElementById("quizTitle").textContent = "Quiz Not Found";
+    quizForm.style.display = "none";
+    resultBox.style.display = "block";
+    resultBox.textContent = "Please select a valid course from the training page.";
+} else {
+
+    document.getElementById("quizTitle").textContent = quiz.title;
+
+    quiz.questions.forEach(function(question, index) {
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = (index + 1) + ". " + question.q;
+
+        card.appendChild(heading);
+
+        question.options.forEach(function(option, optionIndex) {
+
+            const label = document.createElement("label");
+            label.className = "option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "question" + index;
+            radio.value = optionIndex;
+            radio.required = true;
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(" " + option));
+
+            card.appendChild(label);
+        });
+
+        questionContainer.appendChild(card);
+    });
+
+    quizForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let score = 0;
+        let review = "";
+
+        quiz.questions.forEach(function(question, index) {
+
+            const selected = document.querySelector(
+                'input[name="question' + index + '"]:checked'
+            );
+
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+                review += "<p class='correct-answer'>Q" + (index + 1) + ": Correct</p>";
+            } else {
+                review += "<p class='wrong-answer'>Q" + (index + 1) +
+                    ": Incorrect. Correct answer: " +
+                    question.options[question.answer] + "</p>";
+            }
+        });
+
+        const percentage = Math.round(
+            (score / quiz.questions.length) * 100
+        );
+
+        localStorage.setItem("quizScore_" + courseId, score);
+        localStorage.setItem("quizPercentage_" + courseId, percentage);
+
+        resultBox.style.display = "block";
+
+        let feedback;
+
+        if (percentage >= 80) {
+            feedback = "Excellent performance! Keep it up.";
+        } else if (percentage >= 50) {
+            feedback = "Good effort! Revise the lessons and improve.";
+        } else {
+            feedback = "Keep practising. Review the lessons and try again.";
+        }
+
+        resultBox.innerHTML =
+            "<h3>Your Quiz Result</h3>" +
+            "<h2>" + score + " / " + quiz.questions.length + "</h2>" +
+            "<p>Percentage: " + percentage + "%</p>" +
+            "<p>" + feedback + "</p>" +
+            "<h3>Answer Review</h3>" + review;
+
+        quizForm.style.display = "none";
+        retryButton.style.display = "inline-block";
+
+        window.scrollTo(0, document.body.scrollHeight);
+    });
+}
+
+function retryQuiz() {
+    window.location.reload();
+}
+
+</script>
+
+</body>
+</html>

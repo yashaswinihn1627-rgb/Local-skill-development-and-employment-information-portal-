@@ -1,0 +1,168 @@
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+header {
+    background-color: #123c69;
+    color: white;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+header p {
+    font-size: 16px;
+}
+
+nav {
+    background-color: #1e6091;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+section {
+    background-color: #dbeafe;
+    padding: 50px 20px;
+}
+
+section h2 {
+    color: #123c69;
+    font-size: 30px;
+}
+
+section p {
+    font-size: 18px;
+}
+
+body > h2 {
+    color: #123c69;
+    margin-top: 35px;
+}
+
+body > div {
+    background-color: white;
+    width: 300px;
+    display: inline-block;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px lightgray;
+}
+
+body > div h3 {
+    color: #1e6091;
+}
+
+body > div p {
+    color: #555;
+}
+
+body > div a {
+    display: inline-block;
+    background-color: #1e6091;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+body > div a:hover {
+    background-color: #123c69;
+}
+
+footer {
+    background-color: #123c69;
+    color: white;
+    padding: 20px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+footer p {
+    margin: 8px;
+    font-size: 14px;
+}
+#jobSearch {
+    padding: 12px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 20px 10px;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #1e6091;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #123c69;
+}
+.search-container {
+    text-align: center;
+    margin: 25px auto;
+    width: 100%;
+}
+body > div {
+    vertical-align: top;
+}
+/* Fix overall website width */
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fix navigation bar */
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+/* Fix main content width */
+main,
+.container,
+.content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Responsive layout */
+@media screen and (max-width: 768px) {
+    nav {
+        gap: 12px;
+    }
+}

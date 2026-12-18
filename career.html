@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Guidance - SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .career-page {
+            padding: 30px 20px;
+        }
+
+        .career-heading {
+            color: #123c69;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .career-description {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .career-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .career-card {
+            background-color: white;
+            width: 280px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px lightgray;
+            text-align: left;
+            transition: transform 0.2s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .career-card h3 {
+            color: #123c69;
+            font-size: 21px;
+        }
+
+        .career-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .career-tag {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e6091;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .career-button {
+            display: inline-block;
+            background-color: #1e6091;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .career-button:hover {
+            background-color: #123c69;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SkillConnect</h1>
+    <p>Local Skill Development and Employment Information Portal</p>
+</header>
+
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="career.html">Career Guidance</a>
+    <a href="training.html">Training</a>
+    <a href="karnataka.html">Karnataka Opportunities</a>
+    <a href="index.html">Logout</a>
+</nav>
+
+<div class="career-page">
+
+    <h2 class="career-heading">Career Guidance</h2>
+
+    <p class="career-description">
+        Explore different career paths, understand required skills,
+        and plan your professional future.
+    </p>
+
+    <div class="career-list">
+
+        <div class="career-card">
+            <span class="career-tag">Technology</span>
+            <h3>Software Developer</h3>
+            <p>
+                Develop software applications and solve problems
+                using programming languages.
+            </p>
+            <p><strong>Skills:</strong> Java, Python, C++, DSA</p>
+            <p><strong>Career Path:</strong> Junior Developer to Senior Developer</p>
+            <a href="#" class="career-button"
+               onclick="showCareer('Software Developer'); return false;">
+                Explore Career
+            </a>
+        </div>
+
+        <div class="career-card">
+            <span class="career-tag">Technology</span>
+            <h3>Web Developer</h3>
+            <p>
+                Design and develop websites and web applications
+                for different organizations.
+            </p>
+            <p><strong>Skills:</strong> HTML, CSS, JavaScript</p>
+            <p><strong>Career Path:</strong> Junior to Full Stack Developer</p>
+            <a href="#" class="career-button"
+               onclick="showCareer('Web Developer'); return false;">
+                Explore Career
+            </a>
+        </div>
+
+        <div class="career-card">
+            <span class="career-tag">Data Field</span>
+            <h3>Data Analyst</h3>
+            <p>
+                Analyze data and prepare reports to support
+                business decision-making.
+            </p>
+            <p><strong>Skills:</strong> Excel, SQL, Python</p>
+            <p><strong>Career Path:</strong> Junior Analyst to Data Scientist</p>
+            <a href="#" class="career-button"
+               onclick="showCareer('Data Analyst'); return false;">
+                Explore Career
+            </a>
+        </div>
+
+        <div class="career-card">
+            <span class="career-tag">Cyber Security</span>
+            <h3>Cyber Security Analyst</h3>
+            <p>
+                Help protect computer systems, networks,
+                and digital information.
+            </p>
+            <p><strong>Skills:</strong> Networking, Security Basics, Linux</p>
+            <p><strong>Career Path:</strong> Security Analyst to Security Specialist</p>
+            <a href="#" class="career-button"
+               onclick="showCareer('Cyber Security Analyst'); return false;">
+                Explore Career
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 SkillConnect</p>
+    <p>Local Skill Development and Employment Information Portal</p>
+    <p>Empowering Students with Skills and Opportunities</p>
+</footer>
+
+<script>
+    function showCareer(careerName) {
+        var details = "";
+
+        if (careerName === "Software Developer") {
+            details = "Required Skills: Java, Python, C++, DSA\n" +
+                      "Responsibilities: Develop and maintain software\n" +
+                      "Career Growth: Junior Developer to Senior Developer";
+        }
+
+        else if (careerName === "Web Developer") {
+            details = "Required Skills: HTML, CSS, JavaScript\n" +
+                      "Responsibilities: Build and maintain websites\n" +
+                      "Career Growth: Junior to Full Stack Developer";
+        }
+
+        else if (careerName === "Data Analyst") {
+            details = "Required Skills: Excel, SQL, Python\n" +
+                      "Responsibilities: Analyze data and prepare reports\n" +
+                      "Career Growth: Analyst to Data Scientist";
+        }
+
+        else if (careerName === "Cyber Security Analyst") {
+            details = "Required Skills: Networking, Linux, Security Basics\n" +
+                      "Responsibilities: Monitor and protect computer systems\n" +
+                      "Career Growth: Analyst to Security Specialist";
+        }
+
+        alert("CAREER INFORMATION: " + careerName +
+              "\n\n" + details);
+    }
+</script>
+
+</body>
+</html>

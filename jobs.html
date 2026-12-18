@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Jobs - SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .jobs-page {
+            padding: 30px 20px;
+        }
+
+        .jobs-heading {
+            color: #123c69;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .jobs-description {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 25px auto 35px;
+        }
+
+        #jobSearch {
+            width: 350px;
+            max-width: 70%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .search-container button {
+            padding: 13px 22px;
+            background-color: #1e6091;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .job-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .job-card {
+            background-color: white;
+            width: 280px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px lightgray;
+            text-align: left;
+            transition: transform 0.2s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .job-card h3 {
+            color: #123c69;
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .job-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .job-type {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e6091;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .view-button {
+            display: inline-block;
+            background-color: #1e6091;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .view-button:hover {
+            background-color: #123c69;
+        }
+
+        #noResults {
+            display: none;
+            color: #555;
+            font-size: 18px;
+            margin: 30px;
+        }
+
+        @media (max-width: 600px) {
+            #jobSearch {
+                width: 220px;
+            }
+
+            .job-card {
+                width: 85%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SkillConnect</h1>
+    <p>Local Skill Development and Employment Information Portal</p>
+</header>
+
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="career.html">Career Guidance</a>
+    <a href="training.html">Training</a>
+    <a href="karnataka.html">Karnataka Opportunities</a>
+    <a href="index.html">Logout</a>
+</nav>
+
+<div class="jobs-page">
+
+    <h2 class="jobs-heading">Available Jobs</h2>
+
+    <p class="jobs-description">
+        Explore job opportunities and take the next step in your career.
+    </p>
+
+    <div class="search-container">
+        <input type="text" id="jobSearch"
+               placeholder="Search jobs by title...">
+
+        <button type="button" onclick="searchJobs()">Search</button>
+    </div>
+
+    <div class="job-list" id="jobList">
+
+        <div class="job-card">
+            <span class="job-type">Internship</span>
+            <h3>Web Development Intern</h3>
+            <p><strong>Field:</strong> Information Technology</p>
+            <p><strong>Skills:</strong> HTML, CSS, JavaScript</p>
+            <p>Learn website development through practical experience.</p>
+            <a href="#" class="view-button"
+               onclick="showDetails('Web Development Intern'); return false;">
+                View Details
+            </a>
+        </div>
+
+        <div class="job-card">
+            <span class="job-type">Entry Level</span>
+            <h3>Computer Operator</h3>
+            <p><strong>Field:</strong> Computer Applications</p>
+            <p><strong>Skills:</strong> Basic computer knowledge</p>
+            <p>Manage computer operations and office-related tasks.</p>
+            <a href="#" class="view-button"
+               onclick="showDetails('Computer Operator'); return false;">
+                View Details
+            </a>
+        </div>
+
+        <div class="job-card">
+            <span class="job-type">Entry Level</span>
+            <h3>Data Entry Operator</h3>
+            <p><strong>Field:</strong> Data Management</p>
+            <p><strong>Skills:</strong> Typing, MS Excel</p>
+            <p>Enter and maintain accurate digital records.</p>
+            <a href="#" class="view-button"
+               onclick="showDetails('Data Entry Operator'); return false;">
+                View Details
+            </a>
+        </div>
+
+    </div>
+
+    <p id="noResults">No matching jobs found.</p>
+
+</div>
+
+<footer>
+    <p>© 2026 SkillConnect</p>
+    <p>Local Skill Development and Employment Information Portal</p>
+    <p>Empowering Students with Skills and Opportunities</p>
+</footer>
+
+<script>
+    function searchJobs() {
+        var input = document.getElementById("jobSearch")
+                    .value.toLowerCase();
+
+        var jobs = document.querySelectorAll(".job-card");
+        var visibleCount = 0;
+
+        for (var i = 0; i < jobs.length; i++) {
+            var title = jobs[i].querySelector("h3")
+                         .innerText.toLowerCase();
+
+            if (title.includes(input)) {
+                jobs[i].style.display = "block";
+                visibleCount++;
+            } else {
+                jobs[i].style.display = "none";
+            }
+        }
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    function showDetails(jobTitle) {
+    var details = "";
+
+    if (jobTitle === "Web Development Intern") {
+        details = "Eligibility: Engineering students\n" +
+                  "Required Skills: HTML, CSS, JavaScript\n" +
+                  "Responsibilities: Create and maintain websites\n" +
+                  "Experience: Fresher";
+    }
+
+    else if (jobTitle === "Computer Operator") {
+        details = "Eligibility: Any degree or relevant qualification\n" +
+                  "Required Skills: Basic computer knowledge\n" +
+                  "Responsibilities: Manage computer operations\n" +
+                  "Experience: Fresher";
+    }
+
+    else if (jobTitle === "Data Entry Operator") {
+        details = "Eligibility: 12th pass or above\n" +
+                  "Required Skills: Typing, MS Excel\n" +
+                  "Responsibilities: Maintain digital records\n" +
+                  "Experience: Fresher";
+    }
+
+    alert("JOB DETAILS: " + jobTitle + "\n\n" + details);
+}
+
+    document.getElementById("jobSearch").addEventListener(
+        "keyup", searchJobs
+    );
+</script>
+
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+            color: #263445;
+        }
+
+        .home-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102f55, #176b87);
+            color: white;
+            padding: 55px 40px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 25px rgba(20, 60, 90, 0.15);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin: 5px 0 15px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e8f3fa;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 13px 21px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background: #ffd166;
+            color: #173451;
+        }
+
+        .secondary-button {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-symbol {
+            font-size: 105px;
+            padding: 20px;
+        }
+
+        .section-heading {
+            margin-top: 45px;
+            margin-bottom: 8px;
+            color: #123c69;
+            font-size: 28px;
+        }
+
+        .section-description {
+            color: #687586;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 3px 13px rgba(0,0,0,0.07);
+            border: 1px solid #edf0f4;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.11);
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #e9f3fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+            margin-bottom: 16px;
+        }
+
+        .service-card h3 {
+            color: #123c69;
+            margin: 8px 0;
+            font-size: 20px;
+        }
+
+        .service-card p {
+            color: #657181;
+            line-height: 1.6;
+            min-height: 70px;
+        }
+
+        .service-button {
+            display: inline-block;
+            background: #176b87;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .service-button:hover {
+            background: #123c69;
+        }
+
+        .karnataka-section {
+            margin-top: 45px;
+            padding: 30px;
+            border-radius: 15px;
+            background: #e6f4ef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .karnataka-section h2 {
+            color: #145b45;
+            margin-top: 0;
+        }
+
+        .karnataka-section p {
+            color: #47675c;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        .karnataka-button {
+            display: inline-block;
+            background: #18734f;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .karnataka-button:hover {
+            background: #10583c;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin-top: 22px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 4px solid #176b87;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            color: #176b87;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            color: #123c69;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            color: #657181;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .mission-section {
+            margin-top: 45px;
+            padding: 30px;
+            background: #e7effb;
+            border-radius: 13px;
+            text-align: center;
+        }
+
+        .mission-section h2 {
+            color: #123c69;
+        }
+
+        .mission-section p {
+            color: #526477;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 35px 22px;
+            }
+
+            .hero h2 {
+                font-size: 29px;
+            }
+
+            .hero-symbol {
+                font-size: 65px;
+                padding: 0;
+            }
+
+            .section-heading {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SkillConnect</h1>
+    <p>Local Skill Development and Employment Information Portal</p>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="career.html">Career Guidance</a>
+    <a href="training.html">Training</a>
+    <a href="karnataka.html">Karnataka Opportunities</a>
+    <a href="index.html">Logout</a>
+</nav>
+
+<main class="home-page">
+
+    <!-- Welcome Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">LEARN • DEVELOP • GROW</span>
+
+            <h2>Build Your Skills.<br>Shape Your Future.</h2>
+
+            <p>
+                Welcome to SkillConnect! Discover learning resources,
+                explore career opportunities, improve your professional
+                skills and find employment information in one place.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="training.html" class="hero-button primary-button">
+                    Start Learning →
+                </a>
+
+                <a href="jobs.html" class="hero-button secondary-button">
+                    Explore Jobs
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-symbol">🚀</div>
+    </section>
+
+    <!-- Services -->
+    <h2 class="section-heading">Explore SkillConnect</h2>
+
+    <p class="section-description">
+        Everything you need to prepare for learning, skill development
+        and employment.
+    </p>
+
+    <section class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">💻</div>
+            <h3>Skill Development</h3>
+            <p>
+                Explore technical and professional skills that can
+                help you improve your abilities.
+            </p>
+            <a href="skills.html" class="service-button">Explore Skills →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💼</div>
+            <h3>Employment Information</h3>
+            <p>
+                Discover job information, eligibility details and
+                the skills expected by employers.
+            </p>
+            <a href="jobs.html" class="service-button">View Jobs →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎯</div>
+            <h3>Career Guidance</h3>
+            <p>
+                Understand different career paths, qualifications
+                and opportunities for professional growth.
+            </p>
+            <a href="career.html" class="service-button">Explore Careers →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📚</div>
+            <h3>Online Training</h3>
+            <p>
+                Enrol in available courses, study lessons and
+                test your knowledge through quizzes.
+            </p>
+            <a href="training.html" class="service-button">View Courses →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📍</div>
+            <h3>Karnataka Opportunities</h3>
+            <p>
+                Explore Karnataka skill-development schemes,
+                employment resources and district information.
+            </p>
+            <a href="karnataka.html" class="service-button">Explore Karnataka →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🌱</div>
+            <h3>Personal Growth</h3>
+            <p>
+                Build confidence, improve your knowledge and
+                prepare yourself for future opportunities.
+            </p>
+            <a href="career.html" class="service-button">Get Started →</a>
+        </div>
+
+    </section>
+
+    <!-- Karnataka Highlight -->
+    <section class="karnataka-section">
+        <div>
+            <h2>Discover Opportunities Across Karnataka</h2>
+            <p>
+                Find information about government skill-development
+                programmes, employment services and district-level
+                resources through our Karnataka Opportunities section.
+            </p>
+        </div>
+
+        <a href="karnataka.html" class="karnataka-button">
+            Explore Karnataka →
+        </a>
+    </section>
+
+    <!-- How it works -->
+    <h2 class="section-heading">How SkillConnect Works</h2>
+
+    <p class="section-description">
+        Follow these simple steps to make use of the portal.
+    </p>
+
+    <section class="steps-grid">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Explore</h3>
+            <p>
+                Browse different skill categories, career paths
+                and employment information.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Learn</h3>
+            <p>
+                Choose a training course and go through its
+                lessons to improve your knowledge.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Test Yourself</h3>
+            <p>
+                Complete course quizzes to check your understanding
+                of the topics you have studied.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">04</div>
+            <h3>Move Forward</h3>
+            <p>
+                Use career guidance and employment resources
+                to explore your next opportunities.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Mission -->
+    <section class="mission-section">
+        <h2>Our Mission</h2>
+
+        <p>
+            SkillConnect aims to bridge the gap between learning
+            and employment by bringing skill-development resources,
+            training information, career guidance and employment
+            opportunities together on a single platform.
+            We aim to empower students and job seekers with
+            knowledge and useful information for their future.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SkillConnect</p>
+    <p>Local Skill Development and Employment Information Portal</p>
+    <p>Empowering Students with Skills and Opportunities</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SkillConnect</h1>
+   
+<nav>
+    <a href="home.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="career.html">Career Guidance</a>
+    <a href="training.html">Training</a>
+    <a href="karnataka.html">Karnataka Opportunities</a>
+    <a href="index.html">Logout</a>
+</nav>
+
+</header>
+
+<main class="container">
+    <h2 id="courseTitle">Course Details</h2>
+
+    <p id="courseDescription"></p>
+
+    <p><strong>Duration:</strong> <span id="courseDuration"></span></p>
+    <p><strong>Level:</strong> <span id="courseLevel"></span></p>
+
+    <h3>What You Will Learn</h3>
+    <ul id="syllabus"></ul>
+
+    <button id="enrolButton" class="training-button">
+        Enrol Now
+    </button>
+
+    <p id="message"></p>
+</main>
+
+<script>
+const courses = {
+    web: {
+        title: "Web Development Training",
+        description: "Learn to design and develop attractive websites using modern web technologies.",
+        duration: "8 Weeks",
+        level: "Beginner",
+        lessons: [
+            "Introduction to Web Development",
+            "HTML Basics and Website Structure",
+            "HTML Forms, Links and Images",
+            "Introduction to CSS",
+            "CSS Styling and Layouts",
+            "JavaScript Fundamentals",
+            "JavaScript Events and Interactivity",
+            "Mini Project: Create Your Own Website"
+        ]
+    },
+
+    python: {
+        title: "Python Programming",
+        description: "Learn Python programming from the basics and develop problem-solving skills.",
+        duration: "6 Weeks",
+        level: "Beginner",
+        lessons: [
+            "Introduction to Python",
+            "Variables and Data Types",
+            "Operators and Conditional Statements",
+            "Loops in Python",
+            "Functions and Lists",
+            "Mini Project: DNA Sequence Counter"
+        ]
+    },
+
+    interview: {
+        title: "Interview Preparation",
+        description: "Develop communication skills, prepare a professional resume and build confidence for interviews.",
+        duration: "4 Weeks",
+        level: "Beginner",
+        lessons: [
+            "Introduction to Interviews",
+            "Resume and CV Preparation",
+            "Communication Skills",
+            "Body Language and Confidence",
+            "Common Interview Questions",
+            "Mini Project: Mock Interview"
+        ]
+    },
+
+    office: {
+        title: "MS Office Training",
+        description: "Learn essential office applications and improve your digital productivity.",
+        duration: "4 Weeks",
+        level: "Beginner",
+        lessons: [
+            "Introduction to MS Office",
+            "Microsoft Word Basics",
+            "Document Formatting in Word",
+            "Microsoft Excel Basics",
+            "Excel Formulas and Charts",
+            "Microsoft PowerPoint",
+            "Creating Effective Presentations",
+            "Practical Office Project"
+        ]
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get("course");
+const course = courses[courseId];
+
+if (course) {
+    document.getElementById("courseTitle").textContent = course.title;
+    document.getElementById("courseDescription").textContent = course.description;
+    document.getElementById("courseDuration").textContent = course.duration;
+    document.getElementById("courseLevel").textContent = course.level;
+
+    const syllabus = document.getElementById("syllabus");
+
+    course.lessons.forEach(function(lesson) {
+        const li = document.createElement("li");
+        li.textContent = lesson;
+        syllabus.appendChild(li);
+    });
+
+    document.getElementById("enrolButton").addEventListener("click", function() {
+        localStorage.setItem("enrolled_" + courseId, "true");
+
+        document.getElementById("message").textContent =
+            "Successfully enrolled! Opening your lessons...";
+
+        setTimeout(function() {
+            window.location.href = "learn.html?course=" + courseId;
+        }, 1000);
+    });
+
+} else {
+    document.getElementById("courseTitle").textContent = "Course Not Found";
+    document.getElementById("courseDescription").textContent =
+        "Please return to the training page and select a valid course.";
+
+    document.getElementById("enrolButton").style.display = "none";
+}
+</script>
+
+</body>
+</html>
